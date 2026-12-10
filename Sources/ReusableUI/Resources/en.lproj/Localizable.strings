@@ -1,0 +1,20 @@
+//
+//  Localizable.strings
+//  
+//
+//  Created by Navneet Verma on 10/27/20.
+//
+
+// MARK: - Editable Title View
+"EditableTitleView.TextField.Placeholder" = "Add a Title";
+
+// MARK: - Step Timer Control
+"timer.minutes" = "min";
+"timer.seconds" = "sec";
+
+// MARK: - Permission cards
+"on" = "on";
+"off" = "off";
+
+// MARK: - Step Row View
+"step.format" = "Step %i";
