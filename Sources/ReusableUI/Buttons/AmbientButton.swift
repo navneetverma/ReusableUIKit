@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// Text-only button with an uppercase title and no background.
+/// Text-only button with no background. The default and white styles are underlined; `dismiss` is muted grey.
 public struct AmbientButtonStyle: ButtonStyle {
 
     public enum Style: Sendable {
@@ -38,7 +38,7 @@ private struct AmbientButtonStyleBody: View {
     var body: some View {
         configuration.label
             .font(TextStyle.button1.font)
-            .textCase(.uppercase)
+            .underline(style != .dismiss, color: foregroundColor)
             .foregroundStyle(foregroundColor)
             .frame(minHeight: 44)
             .contentShape(Rectangle())
@@ -47,7 +47,7 @@ private struct AmbientButtonStyleBody: View {
     private var foregroundColor: Color {
         guard isEnabled else { return Color.SS.Grey.light }
         let colors: (base: Color, highlighted: Color) = switch style {
-        case .default: (Color.SS.accent, Color.SS.accentPressed)
+        case .default: (Color.SS.Grey.dark, Color.SS.Grey.medium)
         case .dismiss: (Color.SS.Grey.medium, Color.SS.Grey.dark)
         case .white: (Color.SS.Grey.white, Color.SS.Grey.basic)
         }

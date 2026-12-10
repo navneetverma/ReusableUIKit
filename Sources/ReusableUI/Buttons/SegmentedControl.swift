@@ -7,7 +7,7 @@
 
 import SwiftUI
 
-/// A capsule segmented control with a sliding slate thumb. Segments can show an image above the title.
+/// A capsule segmented control with a sliding white thumb on a grey track. Segments can show an image above the title.
 public struct SegmentedControl: View {
 
     public struct Segment: Sendable {
@@ -42,7 +42,7 @@ public struct SegmentedControl: View {
     }
 
     private var height: CGFloat {
-        hasImages ? 52 : 26
+        hasImages ? 56 : 36
     }
 
     public var body: some View {
@@ -60,7 +60,7 @@ public struct SegmentedControl: View {
     private func segmentButton(at index: Int) -> some View {
         let segment = segments[index]
         let isSelected = index == selection
-        let style: TextStyle = isSelected ? TextStyle.body3.colored(Color.SS.Grey.white) : .body4
+        let style: TextStyle = isSelected ? TextStyle.body3.weighted(.medium) : TextStyle.body3.colored(Color.SS.Grey.medium)
         return Button {
             selection = index
         } label: {
@@ -77,7 +77,8 @@ public struct SegmentedControl: View {
             .background {
                 if isSelected {
                     Capsule()
-                        .fill(Color.SS.accent)
+                        .fill(Color.SS.Grey.white)
+                        .shadow(color: .black.opacity(0.12), radius: 4, y: 2)
                         .matchedGeometryEffect(id: "thumb", in: thumbNamespace)
                 }
             }

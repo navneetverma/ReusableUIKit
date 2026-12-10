@@ -7,7 +7,8 @@
 
 import SwiftUI
 
-/// Capsule-shaped button with a translucent slate background and a capitalized title.
+/// Capsule-shaped button with a capitalized title. The default style is a white pill with a hairline
+/// border; `alert` and `upsell` use a soft tint of their color.
 public struct PillButtonStyle: ButtonStyle {
 
     public enum Style: Sendable {
@@ -41,8 +42,25 @@ private struct PillButtonStyleBody: View {
             .foregroundStyle(foregroundColor)
             .padding(.horizontal, 16)
             .frame(minWidth: 44, minHeight: 36)
-            .background(Capsule().fill(tintColor.opacity(configuration.isPressed ? 0.2 : 0.1)))
+            .background { background }
             .contentShape(Capsule())
+            .scaleEffect(configuration.isPressed ? 0.96 : 1)
+            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+    }
+
+    @ViewBuilder
+    private var background: some View {
+        if style == .default {
+            // White pill with a hairline border that darkens while pressed.
+            Capsule()
+                .fill(Color.SS.Grey.white)
+                .overlay {
+                    Capsule().strokeBorder(configuration.isPressed ? Color.SS.Grey.dark : Color.SS.Grey.light, lineWidth: 1)
+                }
+                .shadow(color: .black.opacity(0.06), radius: 3, y: 1)
+        } else {
+            Capsule().fill(tintColor.opacity(configuration.isPressed ? 0.2 : 0.1))
+        }
     }
 
     /// The style color, used for the label and (faintly) for the background.
@@ -57,7 +75,7 @@ private struct PillButtonStyleBody: View {
     private var foregroundColor: Color {
         guard isEnabled else { return Color.SS.Grey.light }
         let colors: (base: Color, highlighted: Color) = switch style {
-        case .default: (Color.SS.accent, Color.SS.accentPressed)
+        case .default: (Color.SS.Grey.dark, Color.SS.Grey.dark)
         case .alert: (Color.SS.Red.base, Color.SS.Red.dark)
         case .upsell: (Color.SS.upsell, Color.SS.upsellPressed)
         }

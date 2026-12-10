@@ -97,8 +97,9 @@ public extension TextStyle {
     static let message1 = TextStyle(size: 12, weight: .light, minimumLineHeight: 16, relativeTo: .footnote)
     static let message2 = TextStyle(size: 12, weight: .regular, relativeTo: .footnote)
     static let button1 = TextStyle(size: 16, weight: .medium, relativeTo: .headline)
-    static let link1 = TextStyle(size: 16, weight: .regular, color: Color.SS.accent, isUnderlined: true, relativeTo: .body)
-    static let link2 = TextStyle(size: 14, weight: .regular, color: Color.SS.accent, isUnderlined: true, relativeTo: .callout)
+    // Links are dark and underlined: coral text on white is too low-contrast for body-size text.
+    static let link1 = TextStyle(size: 16, weight: .medium, color: Color.SS.defaultText, isUnderlined: true, relativeTo: .body)
+    static let link2 = TextStyle(size: 14, weight: .medium, color: Color.SS.defaultText, isUnderlined: true, relativeTo: .callout)
 
 }
 

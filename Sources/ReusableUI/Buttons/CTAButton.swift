@@ -9,9 +9,11 @@ import SwiftUI
 
 /// Call-to-action button style.
 ///
-/// - `primary`: filled background, uppercase title.
-/// - `secondary`: 2pt outline, uppercase title.
-/// - `tertiary`: text only, capitalized title.
+/// - `primary`: filled background (the brand gradient for the default style) with a soft shadow.
+/// - `secondary`: white background with a 1pt outline.
+/// - `tertiary`: underlined text only.
+///
+/// All priorities use sentence-case titles and shrink slightly while pressed.
 public struct CTAButtonStyle: ButtonStyle {
 
     public enum Priority: Sendable {
@@ -49,28 +51,39 @@ private struct CTAButtonStyleBody: View {
 
     @Environment(\.isEnabled) private var isEnabled
 
-    private static let cornerRadius: CGFloat = 3
+    private static let cornerRadius: CGFloat = 12
 
     var body: some View {
         configuration.label
             .font(TextStyle.button1.font)
-            .textCase(priority == .tertiary ? nil : .uppercase)
+            .underline(priority == .tertiary, color: foregroundColor)
             .foregroundStyle(foregroundColor)
             .padding(.horizontal, 24)
-            .frame(minWidth: 44, minHeight: priority == .tertiary ? 44 : 56)
+            .frame(minWidth: 44, minHeight: priority == .tertiary ? 44 : 52)
             .background { background }
             .contentShape(RoundedRectangle(cornerRadius: Self.cornerRadius))
+            .scaleEffect(configuration.isPressed ? 0.97 : 1)
+            .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
     }
 
     @ViewBuilder
     private var background: some View {
-        let shape = RoundedRectangle(cornerRadius: Self.cornerRadius)
+        let shape = RoundedRectangle(cornerRadius: Self.cornerRadius, style: .continuous)
         switch priority {
         case .primary:
-            shape.fill(isEnabled ? accentColor : Color.SS.Grey.basic)
+            if !isEnabled {
+                shape.fill(Color.SS.Grey.basic)
+            } else if style == .default {
+                shape.fill(configuration.isPressed ? Color.SS.accentGradientPressed : Color.SS.accentGradient)
+                    .shadow(color: Color.SS.accent.opacity(configuration.isPressed ? 0.15 : 0.3), radius: 8, y: 4)
+            } else {
+                shape.fill(accentColor)
+                    .shadow(color: .black.opacity(configuration.isPressed ? 0.06 : 0.12), radius: 8, y: 4)
+            }
         case .secondary:
             if isEnabled {
-                shape.strokeBorder(accentColor, lineWidth: 2)
+                shape.fill(style == .white ? Color.clear : Color.SS.Grey.white)
+                    .overlay { shape.strokeBorder(accentColor, lineWidth: configuration.isPressed ? 2 : 1) }
             } else {
                 shape.fill(Color.SS.Grey.basic)
             }
@@ -82,6 +95,8 @@ private struct CTAButtonStyleBody: View {
     /// The style color, or its highlighted variant while pressed.
     private var accentColor: Color {
         let colors: (base: Color, highlighted: Color) = switch style {
+        // Outlined and text buttons use dark ink; the coral is reserved for the filled primary.
+        case .default where priority != .primary: (Color.SS.Grey.dark, Color.SS.Grey.dark)
         case .default: (Color.SS.accent, Color.SS.accentPressed)
         case .alert: (Color.SS.Red.base, Color.SS.Red.dark)
         case .upsell: (Color.SS.upsell, Color.SS.upsellPressed)
@@ -93,6 +108,9 @@ private struct CTAButtonStyleBody: View {
     private var foregroundColor: Color {
         guard isEnabled else {
             return priority == .tertiary ? Color.SS.Grey.light : Color.SS.Grey.medium
+        }
+        if priority == .tertiary && configuration.isPressed && style == .default {
+            return Color.SS.Grey.medium
         }
         switch priority {
         case .primary:
@@ -161,8 +179,7 @@ public struct CTAButton: View {
     }
 
     private var displayedTitle: String? {
-        let text = (!isEnabled ? disabledTitle : nil) ?? title
-        return priority == .tertiary ? text?.localizedCapitalized : text
+        (!isEnabled ? disabledTitle : nil) ?? title
     }
 
     private var spinnerTint: Color {
@@ -170,7 +187,7 @@ public struct CTAButton: View {
         case .primary:
             return style == .white ? Color.SS.Grey.dark : Color.SS.Grey.white
         case .secondary, .tertiary:
-            return Color.SS.accent
+            return style == .default ? Color.SS.Grey.dark : Color.SS.accent
         }
     }
 

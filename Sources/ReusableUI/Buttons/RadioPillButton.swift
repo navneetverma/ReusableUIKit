@@ -7,7 +7,8 @@
 
 import SwiftUI
 
-/// A capsule-shaped selectable option. Selected pills use a medium-weight title and a 2pt slate border.
+/// A capsule-shaped selectable option. Unselected pills are white with a hairline border; the selected
+/// pill is filled dark with a white, medium-weight title.
 ///
 /// Usage: `Toggle(option.title, isOn: binding).toggleStyle(.radioPill)`
 public struct RadioPillToggleStyle: ToggleStyle {
@@ -39,15 +40,18 @@ private struct RadioPillButtonStyle: ButtonStyle {
             configuration.label
                 .font(TextStyle.title2.weighted(isSelected ? .medium : .regular).font)
         }
-        .foregroundStyle(configuration.isPressed ? Color.SS.accentPressed : Color.SS.accent)
+        .foregroundStyle(isSelected ? Color.SS.Grey.white : Color.SS.Grey.dark)
         .padding(.vertical, 8)
         .padding(.horizontal, 16)
-        .background(Capsule().fill(Color.SS.Grey.white))
+        .background(Capsule().fill(isSelected ? Color.SS.Grey.dark : Color.SS.Grey.white))
         .overlay {
             Capsule()
-                .strokeBorder(isSelected ? Color.SS.accent : Color.SS.Grey.light, lineWidth: isSelected ? 2 : 1)
+                .strokeBorder(isSelected || configuration.isPressed ? Color.SS.Grey.dark : Color.SS.Grey.light, lineWidth: 1)
         }
         .contentShape(Capsule())
+        .scaleEffect(configuration.isPressed ? 0.96 : 1)
+        .animation(.easeOut(duration: 0.15), value: configuration.isPressed)
+        .animation(.easeInOut(duration: 0.2), value: isSelected)
     }
 
 }

@@ -107,7 +107,7 @@ private struct LinkButtonStyleBody: View {
         layout {
             if let label {
                 Text(label.text)
-                    .font(TextStyle.title2.font)
+                    .font(TextStyle.body2.font)
                     .foregroundStyle(labelColor)
             }
             configuration.label
@@ -129,7 +129,7 @@ private struct LinkButtonStyleBody: View {
         guard isEnabled else { return Color.SS.Grey.light }
         switch style {
         case .default:
-            return configuration.isPressed ? Color.SS.accentPressed : Color.SS.accent
+            return configuration.isPressed ? Color.SS.Grey.medium : Color.SS.Grey.dark
         case .white:
             return configuration.isPressed ? Color.SS.Grey.basic : Color.SS.Grey.white
         }
@@ -137,7 +137,7 @@ private struct LinkButtonStyleBody: View {
 
     private var labelColor: Color {
         guard isEnabled else { return Color.SS.Grey.light }
-        return style == .white ? Color.SS.Grey.white : Color.SS.defaultText
+        return style == .white ? Color.SS.Grey.white : Color.SS.Grey.medium
     }
 
 }

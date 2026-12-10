@@ -144,8 +144,8 @@ Text("Read the terms").textStyle(.link1)
 | `message1` | 12 | light | |
 | `message2` | 12 | regular | |
 | `button1` | 16 | medium | |
-| `link1` | 16 | regular | accent color, underlined |
-| `link2` | 14 | regular | accent color, underlined |
+| `link1` | 16 | medium | dark, underlined |
+| `link2` | 14 | medium | dark, underlined |
 
 Use the modifier methods to derive a variant without defining a new style:
 
@@ -164,31 +164,35 @@ let caption = TextStyle(size: 11, weight: .light, color: Color.SS.Grey.medium, r
 
 ### Colors
 
-The palette lives under `Color.SS`:
+The palette lives under `Color.SS`. It uses a "Coral" theme modeled on modern travel and marketplace apps such as Airbnb: a coral-red accent on white surfaces, near-black text, and neutral greys.
 
-```swift
-Color.SS.accent            // primary brand color
-Color.SS.accentPressed
-Color.SS.accentLight
-Color.SS.accentSoft
-Color.SS.upsell
-Color.SS.success
-Color.SS.Yellow.base       // warning
-Color.SS.Red.base          // danger
-Color.SS.Grey.dark         // primary text
-Color.SS.Grey.medium       // secondary text
-Color.SS.Grey.light        // borders
-Color.SS.Grey.basic        // tracks / dividers
-Color.SS.Grey.cool         // screen background
-```
+| Token | Hex | Used for |
+| --- | --- | --- |
+| `Color.SS.accent` | `#FF385C` | Primary brand color: primary CTAs, selection, focus |
+| `Color.SS.accentPressed` | `#E31C5F` | Pressed state of accent controls |
+| `Color.SS.accentLight` | `#FF8FA3` | Secondary emphasis |
+| `Color.SS.accentSoft` | `#FFF0F3` | Tinted backgrounds behind accent content |
+| `Color.SS.onAccent` | `#FFFFFF` | Text and icons on top of the accent |
+| `Color.SS.upsell` | `#6E2BD9` | Premium / promotional emphasis |
+| `Color.SS.upsellPressed` | `#5A1FB8` | Pressed state of upsell controls |
+| `Color.SS.success` | `#008A05` | Success states |
+| `Color.SS.Yellow.base` | `#FFB400` | Warnings |
+| `Color.SS.Red.base` | `#C13515` | Errors and destructive actions |
+| `Color.SS.Grey.dark` | `#222222` | Primary text |
+| `Color.SS.Grey.medium` | `#717171` | Secondary text |
+| `Color.SS.Grey.light` | `#B0B0B0` | Borders, placeholders, disabled text |
+| `Color.SS.Grey.basic` | `#EBEBEB` | Disabled fills, tracks, dividers |
+| `Color.SS.Grey.cool` | `#F7F7F7` | Screen background |
+| `Color.SS.Grey.white` | `#FFFFFF` | Cards and surfaces |
+| `Color.SS.accentGradient` | `#E61E4D` → `#D70466` | Fill for primary CTA buttons (`accentGradientPressed` while pressed) |
 
-There are also semantic aliases: `Color.SS.defaultText`, `appTint`, `viewBackground`, `listBackground`, `listHeader` and `error`.
+There are also semantic aliases: `Color.SS.defaultText`, `appTint`, `viewBackground`, `listBackground`, `listHeader` and `error`. Components only use the tokens, so you can re-theme the whole library by editing `Sources/ReusableUI/Extensions/Color+SS.swift`.
 
 You can create colors from hex values:
 
 ```swift
-let brand = Color(hex: 0x5E5CE6)
-let fromString = Color(hex: "#5E5CE6")   // optional
+let brand = Color(hex: 0xFF385C)
+let fromString = Color(hex: "#FF385C")   // optional
 ```
 
 ### Fonts
@@ -209,9 +213,19 @@ The available weights are `.ultraLight`, `.light`, `.regular` and `.medium`.
 
 All buttons use the environment's `isEnabled`, so `.disabled(true)` gives them their disabled look. Buttons that take a `disabledTitle` show that text while disabled.
 
+The buttons follow the theme's visual language. Titles are in sentence case. Coral is reserved for the main call to action, and secondary actions use dark ink. Corners are rounded, and buttons shrink slightly when pressed.
+
 ### CTAButton
 
-A full-width call-to-action button. It can show an icon, a disabled title, and a loading spinner.
+A call-to-action button. It can show an icon, a disabled title, and a loading spinner. To make it full width, add `.frame(maxWidth: .infinity)` to the label, or wrap it in a container that stretches.
+
+| Priority | Look |
+| --- | --- |
+| `.primary` | Filled with the coral brand gradient (`Color.SS.accentGradient`), 12pt rounded corners and a soft colored shadow |
+| `.secondary` | White background with a 1pt dark outline and dark text |
+| `.tertiary` | Dark underlined text with no background |
+
+The `.alert`, `.upsell` and `.white` styles swap the coral or dark ink for red, purple or white.
 
 ```swift
 CTAButton("Continue") { submit() }
@@ -231,7 +245,7 @@ CTAButton("Continue", disabledTitle: "Fill in all fields") { submit() }
 
 ### PillButton
 
-A compact, rounded button. The title is capitalized.
+A compact capsule button with a capitalized title. The default style is a white pill with a hairline border and a light shadow; the border darkens when pressed. The `.alert` and `.upsell` styles use a soft tint of red or purple.
 
 ```swift
 PillButton("Follow") { follow() }
@@ -243,7 +257,7 @@ Styles: `.default`, `.alert`, `.upsell`.
 
 ### AmbientButton
 
-A text-only button for low-emphasis actions such as "Not now".
+A text-only button for low-emphasis actions such as "Not now". The default style is dark underlined text, `.dismiss` is muted grey with no underline, and `.white` is for dark or colored backgrounds.
 
 ```swift
 AmbientButton("Learn more") { showInfo() }
@@ -254,7 +268,7 @@ Styles: `.default`, `.dismiss`, `.white`.
 
 ### LinkButton
 
-An underlined link. You can add a label before it, on the same line or stacked above.
+A dark, medium-weight underlined link. You can add a grey label before it, on the same line or stacked above. Links are dark rather than coral because small coral text on white doesn't have enough contrast.
 
 ```swift
 LinkButton("Learn more") { openHelp() }
@@ -274,7 +288,7 @@ LinkButton("Contact support", label: .init("Need help?", position: .stacked), si
 
 ### Chip
 
-A small, non-interactive tag. The title is uppercase by default.
+A small, non-interactive capsule tag that uses the `label3` text style (12pt medium).
 
 ```swift
 Chip("New")
@@ -282,7 +296,7 @@ Chip("Expired", style: .alert)
 Chip("Pro", image: Image(systemName: "star.fill"), style: .upsell)
 Chip("Draft", style: .gray)
 Chip("Pending", style: .yellow)
-Chip("Beta", titleStyle: .label3)   // custom text style
+Chip("Beta", titleStyle: .label4.cased(.uppercase))   // custom text style
 ```
 
 ### Using the button styles directly
@@ -302,7 +316,7 @@ Button("Not now") { }.buttonStyle(.ambient(.dismiss))
 
 ### Checkbox, radio and radio pill toggles
 
-Three `ToggleStyle`s you can apply to any `Toggle`:
+Three `ToggleStyle`s you can apply to any `Toggle`. A selected `.radioPill` is filled dark with white text, like a filter chip; an unselected one is white with a hairline border.
 
 ```swift
 @State private var remember = true
@@ -353,6 +367,8 @@ RadioGroupView(options: Frequency.allCases, selection: $frequency) { option, isO
 ```
 
 ### SegmentedControl
+
+A capsule control with a grey track and a raised white thumb that slides to the selected segment.
 
 ```swift
 @State private var segment = 0

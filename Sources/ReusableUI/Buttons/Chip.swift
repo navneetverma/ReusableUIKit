@@ -30,7 +30,7 @@ public struct Chip: View {
                 disabledTitle: String? = nil,
                 image: Image? = nil,
                 style: Style = .default,
-                titleStyle: TextStyle = .label4.cased(.uppercase)) {
+                titleStyle: TextStyle = .label3) {
         self.title = title
         self.disabledTitle = disabledTitle
         self.image = image
@@ -41,8 +41,9 @@ public struct Chip: View {
     public var body: some View {
         IconTextLabel(title: (!isEnabled ? disabledTitle : nil) ?? title, image: image, iconSize: .small, style: titleStyle)
             .foregroundStyle(foregroundColor)
-            .padding(.horizontal, 16)
-            .frame(minWidth: 44, minHeight: 18)
+            .padding(.horizontal, 10)
+            .padding(.vertical, 4)
+            .frame(minWidth: 44, minHeight: 22)
             .background(Capsule().fill(backgroundColor))
             .accessibilityElement(children: .combine)
     }
